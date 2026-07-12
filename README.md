@@ -20,6 +20,14 @@ O projeto foi construído focando nas melhores práticas de desenvolvimento back
 
 ---
 
+## Demonstração
+
+<div align="center">
+  <img src="showcase-RocketLog.gif" alt="Demonstração do Rocketlog" width="100%">
+</div>
+
+---
+
 ## O problema
 
 O rastreamento de entregas geralmente carece de transparência e precisão nas atualizações de status. Além disso, sistemas muitas vezes não oferecem níveis de acesso adequados, permitindo que clientes (ou usuários não autorizados) tentem realizar operações de sistema.
@@ -131,6 +139,9 @@ docker compose up -d
 
 # Execute as migrations para criar as tabelas no banco
 npx prisma migrate dev
+
+# Execute o seed para popular o banco com dados iniciais (4 usuários, 12 entregas e logs)
+npx prisma db seed
 ```
 
 ### 4. Iniciar a aplicação
@@ -307,6 +318,7 @@ erDiagram
 |--------|-----------|
 | `npm run dev` | Inicia o servidor em modo de desenvolvimento usando `tsx watch` |
 | `npm run test:dev` | Roda a suíte completa de testes automatizados com o `Jest` |
+| `npx prisma db seed` | Popula o banco de dados com dados fictícios para testes |
 | `npx prisma studio` | Abre uma interface gráfica no navegador para gerenciar os dados do banco |
 | `docker compose up -d`| Sobe o contêiner Docker configurado no `docker-compose.yml` |
 
