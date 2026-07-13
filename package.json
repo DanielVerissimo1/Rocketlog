@@ -2,9 +2,15 @@
   "name": "rocketlog",
   "version": "1.0.0",
   "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+
   "scripts": {
     "dev": "tsx watch --env-file .env ./src/server.ts",
-    "test:dev": "NODE_OPTIONS=--experimental-vm-modules npx jest --watchAll --runInBand"
+    "test:dev": "NODE_OPTIONS=--experimental-vm-modules npx jest --watchAll --runInBand",
+     "build": "tsup src --out-dir build",
+     "start": "node build/server.js"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -33,6 +39,7 @@
     "supertest": "^7.1.1",
     "ts-jest": "^29.4.0",
     "ts-node": "^10.9.2",
+    "tsup": "^8.3.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
   }
